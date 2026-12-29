@@ -11,10 +11,12 @@ header{border-bottom:3px double var(--green);padding:22px 5vw 14px;display:flex;
 .brand small{font-family:Arial,sans-serif;letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
 .brand h1{font-size:clamp(30px,4.5vw,52px);color:var(--green);line-height:1.05}
 .brand p{font-style:italic;color:#55604c}
-nav{display:flex;gap:0;flex-wrap:wrap;font-family:Arial,'Noto Sans Bengali',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.headnav{margin-left:auto}
+nav{display:flex;gap:0;flex-wrap:nowrap;white-space:nowrap;font-family:Arial,'Noto Sans Bengali',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 nav a{text-decoration:none;padding:8px 12px;border-left:1px solid var(--line)}
 nav a:first-child{border-left:none}
 nav a.active{background:var(--green);color:var(--cream)}
+.burger,.drawer-head,.nav-overlay{display:none}
 .lang{font-family:Arial,sans-serif;font-size:13px;border:1px solid var(--green);background:transparent;padding:7px 14px;cursor:pointer;border-radius:2px}
 .lang:hover{background:var(--green);color:var(--cream)}
 main{padding:0 5vw 60px}
@@ -62,15 +64,21 @@ ol.steps{margin:10px 0 0 22px}ol.steps li{margin:9px 0;max-width:66ch}ul.tight{m
 .topstrip{padding:9px 16px;font-size:10px;letter-spacing:.09em}
 .toptext{flex-direction:column;gap:2px;line-height:1.55;flex-wrap:nowrap}
 .topstrip .lang{margin-left:auto;padding:7px 12px;font-size:13px}
-header{padding:18px 16px 0;flex-direction:column;align-items:stretch;gap:16px;flex-wrap:nowrap}
-.brand small{font-size:10px;letter-spacing:.24em}
-.brand h1{font-size:36px;margin:3px 0 2px}
-.brand p{font-size:15.5px;max-width:36ch}
-.headnav{margin:0 -16px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.05em}
-nav a{border-left:none;text-align:center;padding:11px 4px;min-height:46px;display:flex;align-items:center;justify-content:center}
-nav a:nth-child(3n+1),nav a:nth-child(3n+2){border-right:1px solid var(--line)}
-nav a:nth-child(-n+3){border-bottom:1px solid var(--line)}
+header{padding:14px 16px;flex-direction:row;align-items:center;gap:14px;flex-wrap:nowrap}
+.burger{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border:1px solid var(--green);background:var(--paper);color:var(--green);font-size:23px;line-height:1;cursor:pointer;border-radius:2px}
+.brand small{font-size:9.5px;letter-spacing:.22em}
+.brand h1{font-size:29px;margin:2px 0 0}
+.brand p{display:none}
+.headnav{margin:0}
+nav{position:fixed;top:0;left:0;height:100dvh;width:min(80vw,300px);background:var(--paper);flex-direction:column;flex-wrap:nowrap;white-space:normal;transform:translateX(-105%);transition:transform .28s ease;z-index:70;box-shadow:2px 0 18px rgba(18,53,36,.28);overflow-y:auto;padding-bottom:24px;font-size:14px;letter-spacing:.06em}
+body.nav-open nav{transform:translateX(0)}
+body.nav-open{overflow:hidden}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--green);color:var(--cream);padding:15px 16px;text-transform:none;letter-spacing:0}
+.drawer-head strong{font-family:Georgia,'Noto Serif Bengali',serif;font-size:18px}
+.drawer-close{background:transparent;border:1px solid #8fae97;color:var(--cream);width:38px;height:38px;flex:none;font-size:20px;line-height:1;cursor:pointer;border-radius:2px}
+nav a{border-left:none;border-bottom:1px solid var(--line);padding:15px 18px;text-align:left}
+.nav-overlay{display:block;position:fixed;inset:0;background:rgba(18,53,36,.45);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:60}
+body.nav-open .nav-overlay{opacity:1;pointer-events:auto}
 main{padding:0 16px 48px}
 .hero{padding-top:26px}
 .kicker{font-size:10.5px;letter-spacing:.2em;line-height:1.7}
