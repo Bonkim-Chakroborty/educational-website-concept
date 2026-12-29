@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bonkim-chakroborty.github.io/educational-website-concept/sitemap.xml
